@@ -51,10 +51,21 @@ def create_financial_summary(model="llama3.2", db_path=None):
         with urllib.request.urlopen(request, timeout=60) as response:
             result = json.loads(response.read().decode("utf-8"))
         return result.get("response", "The AI returned an empty response.")
-    except urllib.error.URLError:
-        return (
-            "Could not connect to Ollama. Make sure Ollama is installed and "
-            "running, then download a model (for example: ollama pull llama3.2)."
-        )
-    except (TimeoutError, json.JSONDecodeError):
-        return "The AI request timed out or returned an invalid response. Please try again."
+   except urllib.error.HTTPError as e:
+    return (
+        f"Ollama returned an error ({e.code}). "
+        f"Is the model '{model}' downloaded? "
+        f"Try running: ollama pull {model}"
+    )
+
+except urllib.error.URLError:
+    return (
+        "Could not connect to Ollama. Make sure Ollama "
+        "is installed and running."
+    )
+
+except (TimeoutError, json.JSONDecodeError):
+    return (
+        "The AI request timed out or returned an invalid "
+        "response. Please try again."
+    )
