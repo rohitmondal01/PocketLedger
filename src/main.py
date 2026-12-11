@@ -64,7 +64,7 @@ def show_report(period):
 
 def show_daily_report():
     """Let the user choose a daily, weekly or monthly report."""
-    print("\\nReport period:")
+    print("\nReport period:")
     print("1. Daily")
     print("2. Weekly")
     print("3. Monthly")
