@@ -62,7 +62,7 @@ def show_report(period):
     print(f"Transactions: {len(report['transactions'])}")
 
 
-def show_daily_report():
+def show_reports_menu():
     """Let the user choose a daily, weekly or monthly report."""
     print("\nReport period:")
     print("1. Daily")
@@ -110,7 +110,7 @@ def main():
         elif choice == "4":
             show_balance()
         elif choice == "5":
-            show_daily_report()
+            show_reports_menu()
         elif choice == "6":
             show_ai_summary()
         elif choice == "7":
